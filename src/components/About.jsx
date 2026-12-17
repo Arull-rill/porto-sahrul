@@ -1,5 +1,6 @@
 import { useReveal } from '../hooks/useReveal'
 import { facts } from '../data/content'
+import CountUp from './CountUp'
 
 export default function About() {
   const revealRef = useReveal()
@@ -29,7 +30,9 @@ export default function About() {
           <div className="fact-row">
             {facts.map((fact) => (
               <div className="fact" key={fact.label}>
-                <span className="fact-value">{fact.value}</span>
+                <span className="fact-value">
+                  <CountUp value={fact.value} />
+                </span>
                 <span className="fact-label">{fact.label}</span>
               </div>
             ))}

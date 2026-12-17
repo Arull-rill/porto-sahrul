@@ -1,5 +1,26 @@
 import { useReveal } from '../hooks/useReveal'
 import { featuredProject, projects } from '../data/content'
+import TiltCard from './TiltCard'
+
+const hostOf = (url) => url.replace(/^https?:\/\//, '').replace(/\/.*$/, '')
+
+function Links({ url, repo }) {
+  if (!url && !repo) return null
+  return (
+    <div className="project-links">
+      {url && (
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          Buka website <span aria-hidden="true">&#8599;</span>
+        </a>
+      )}
+      {repo && (
+        <a href={repo} target="_blank" rel="noopener noreferrer">
+          Lihat kode <span aria-hidden="true">&#8599;</span>
+        </a>
+      )}
+    </div>
+  )
+}
 
 export default function Projects() {
   const revealRef = useReveal()
@@ -13,9 +34,7 @@ export default function Projects() {
         </div>
 
         <div className="section-content reveal" ref={revealRef}>
-          {/* Featured project — no screenshot, strongest credential (real client work) */}
-          {/* Featured project — real client work */}
-          <article className="project-feature">
+          <TiltCard className="project-feature" max={2.5}>
             <div className="feature-copy">
               <span className="project-tag">{featuredProject.tag}</span>
               <h3>{featuredProject.title}</h3>
@@ -25,6 +44,7 @@ export default function Projects() {
                   <li key={t}>{t}</li>
                 ))}
               </ul>
+              <Links url={featuredProject.url} repo={featuredProject.repo} />
             </div>
             <div className="feature-visual">
               <div className="feature-visual-inner">
@@ -37,39 +57,34 @@ export default function Projects() {
                 />
               </div>
             </div>
-          </article>
+          </TiltCard>
 
           <div className="project-grid">
-            {projects.map((project, index) => (
-              <article className="project-card" key={project.title}>
+            {projects.map((p, i) => (
+              <TiltCard className="project-card" key={p.title} delay={(i % 2) * 0.1}>
                 <div className="project-shot">
                   <div className="shot-bar">
                     <span></span>
                     <span></span>
                     <span></span>
-                    <span className="shot-tag">FIG.{String(index + 2).padStart(2, '0')}</span>
+                    {p.url && <em className="shot-host">{hostOf(p.url)}</em>}
                   </div>
-                  <img
-                    src={project.image}
-                    alt={project.alt}
-                    loading="lazy"
-                    width="900"
-                    height="509"
-                  />
+                  <img src={p.image} alt={p.alt} loading="lazy" width="900" height="509" />
                 </div>
                 <div className="project-card-body">
                   <div className="project-head">
-                    <h3>{project.title}</h3>
-                    <span className="project-tag">{project.tag}</span>
+                    <h3>{p.title}</h3>
+                    <span className="project-tag">{p.tag}</span>
                   </div>
-                  <p>{project.description}</p>
+                  <p>{p.description}</p>
                   <ul className="project-tech">
-                    {project.tech.map((t) => (
+                    {p.tech.map((t) => (
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
+                  <Links url={p.url} repo={p.repo} />
                 </div>
-              </article>
+              </TiltCard>
             ))}
           </div>
 

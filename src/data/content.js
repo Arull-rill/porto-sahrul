@@ -31,9 +31,32 @@ export const featuredProject = {
   description:
     'Website resmi untuk band The Kacrut, dibangun pakai Laravel dengan nuansa gelap bergaya gothic-gold. Dilengkapi admin CMS sendiri untuk mengelola tautan, jadwal manggung, kategori konten, dan link sosial media — jadi kliennya bisa update sendiri tanpa perlu sentuh kode.',
   tech: ['Laravel', 'MySQL', 'Admin CMS', 'Vanilla JS'],
+  repo: 'https://github.com/Arull-rill/The-Kacrut',
+  url: 'https://compro-kacrut.vercel.app',
 }
 
 export const projects = [
+  {
+    title: 'WANGUN',
+    tag: 'Proyek Tim',
+    image: '/assets/projects/wangun.png',
+    alt: 'Tampilan beranda website studio digital WANGUN',
+    description:
+      'Website company profile studio digital di Bandung: layanan dengan paket harga, alur kerja, galeri proyek, dua bahasa (ID/EN), dan tombol WhatsApp dengan pesan siap kirim.',
+    tech: ['Next.js', 'React', 'Vercel'],
+    url: 'https://wangunweb.vercel.app/id',
+  },
+  {
+    title: 'Kopi DaKe',
+    tag: 'Proyek Tim',
+    image: '/assets/projects/kopidake.png',
+    alt: 'Tampilan beranda website kedai kopi Kopi DaKe',
+    description:
+      'Website kedai kopi di Bumi Adipura, Bandung: menu dengan tab Kopi/Non-Kopi/Cemilan dan tombol acak menu, galeri suasana, serta cangkir 3D interaktif.',
+    tech: ['TypeScript', 'JavaScript', 'CSS'],
+    url: 'https://kopidake.vercel.app',
+    repo: 'https://github.com/rakslii/kopidake',
+  },
   {
     title: 'TalkEd',
     tag: 'Proyek Mandiri',
@@ -42,6 +65,7 @@ export const projects = [
     description:
       'Aplikasi forum diskusi tempat pengguna bikin postingan, kasih komentar, dan berinteraksi lewat fitur like/dislike.',
     tech: ['PHP', 'MySQL', 'JavaScript'],
+    repo: 'https://github.com/Arull-rill/TalkEd-Edukasi-Web',
   },
   {
     title: 'Aplikasi Kuis Berbasis Web',
@@ -51,6 +75,7 @@ export const projects = [
     description:
       'Platform kuis interaktif dengan penilaian otomatis, dari input soal sampai skor akhir dihitung sistem tanpa campur tangan manual.',
     tech: ['PHP', 'JavaScript', 'MySQL'],
+    repo: 'https://github.com/Akbar330/BNN_QUIZ',
   },
   {
     title: 'Sistem Kasir Futsal',
@@ -60,6 +85,7 @@ export const projects = [
     description:
       'Aplikasi CRUD untuk mengelola produk dan transaksi di lapangan futsal — fokus ke alur input-output data transaksi yang cepat dan akurat.',
     tech: ['PHP', 'MySQL'],
+    repo: 'https://github.com/Akbar330/KASIR_TREN',
   },
   {
     title: 'Portal Informasi BNN Kota Bandung',
@@ -69,6 +95,7 @@ export const projects = [
     description:
       'Halaman informasi satu pintu yang menghubungkan pengunjung ke layanan, rehabilitasi narkotika, media sosial, dan kontak resmi BNN Kota Bandung.',
     tech: ['HTML/CSS', 'JavaScript'],
+    url: 'https://linktree-bnnkbdg.vercel.app',
   },
 ]
 
